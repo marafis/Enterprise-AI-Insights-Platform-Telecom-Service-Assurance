@@ -1,28 +1,28 @@
 # Project Decision Log
 
+**Project:** Enterprise AI Insights Platform – Telecom Service Assurance  
+**Last Updated:** 2026-12-07  
+**Owner:** Project Owner
+
 ## 1. Purpose
 
-This document records significant decisions made during the design and implementation of the Enterprise AI Insights Platform – Telecom Service Assurance.
+This document provides a central register of significant project decisions.
 
-It provides a central reference for approved project decisions and their status.
+Detailed architecture decisions are maintained in `docs/architecture/adr/`.
 
-Detailed architectural decisions should be documented in the corresponding Architecture Decision Records under:
-
-`docs/architecture/adr/`
+Only explicitly approved decisions are authoritative.
 
 ## 2. Decision Status Definitions
 
 | Status | Meaning |
 |---|---|
-| Proposed | Decision has been suggested but not approved |
-| Under Review | Decision is being evaluated |
-| Approved | Explicitly approved by the project owner |
+| Proposed | Suggested but not approved |
+| Under Review | Being evaluated |
+| Approved | Explicitly approved by the Project Owner |
 | Superseded | Replaced by a newer approved decision |
 | Rejected | Evaluated and not accepted |
 
-Only explicitly approved decisions should be treated as authoritative.
-
-## 3. Decision Register
+## 3. Project Decision Register
 
 | ID | Decision | Status | Date |
 |---|---|---|---|
@@ -30,147 +30,134 @@ Only explicitly approved decisions should be treated as authoritative.
 | DEC-002 | Mermaid architecture documentation convention | Approved | 2026-12-07 |
 | DEC-003 | Repository documentation and task management approach | Approved | 2026-12-07 |
 | DEC-004 | Documentation Synchronization Rule | Approved | 2026-12-07 |
-| DEC-005 | Asynchronous investigation execution model | Proposed | 2026-12-07 |
+| DEC-005 | Asynchronous investigation execution model | Approved | 2026-12-07 |
 
-## 4. Decision Records
+## 4. Project Decisions
 
 ### DEC-001 – Working Architecture Baseline
 
 **Status:** Approved
 
-**Decision:**
+Establish a cost-conscious, local-first Telecom Service Assurance AI platform using Python, FastAPI, Google ADK, Gemini, MCP, BigQuery and Google Cloud.
 
-Establish a cost-conscious, local-first architecture baseline using Python, FastAPI, Google ADK, Gemini, MCP, BigQuery and Google Cloud.
+Approved constraints:
 
-**Approved constraints:**
-
-- Target monthly budget: €0–€20.
+- Target monthly budget €0–€20.
+- Avoid fixed running costs.
+- One GCP environment initially.
 - Local-first development.
 - Synthetic telecom data.
 - Gemini model family.
-- Persistence strategy to be evaluated.
+- Deterministic business rules separated from LLM reasoning.
 
-**Rationale:**
-
-Develop production-oriented engineering capabilities while controlling development costs and avoiding premature infrastructure commitments.
+The budget is a target, not a guaranteed spending ceiling.
 
 ### DEC-002 – Mermaid Architecture Documentation Convention
 
 **Status:** Approved
 
-**Decision:**
+Use Mermaid source files within `docs/architecture/` as the authoritative architecture diagrams.
 
-Use Mermaid source files within the repository as the authoritative representation of architecture diagrams.
-
-**Location:**
-
-`docs/architecture/`
-
-**Rationale:**
-
-Keep architecture diagrams version-controlled, reviewable and synchronized with implementation changes.
+Rendered images are not separately maintained sources of truth.
 
 ### DEC-003 – Repository Documentation and Task Management Approach
 
 **Status:** Approved
 
-**Decision:**
+Maintain project context, architecture, specifications, decisions, tasks and progress in the GitHub repository.
 
-Maintain project context, architecture, specifications, decisions, tasks and progress within the GitHub repository.
-
-Use GitHub Spec Kit for the formal specification and implementation workflow.
+Use GitHub Spec Kit for formal specification and implementation workflow.
 
 Use `docs/tasks/` for detailed learning and execution instructions.
 
-**Rationale:**
-
-Establish the repository as the project's single source of truth and maintain traceability throughout development.
+The repository is the single source of truth.
 
 ### DEC-004 – Documentation Synchronization Rule
 
 **Status:** Approved
 
-**Approval Date:** 2026-12-07
-
-**Decision:**
-
-Documentation is a mandatory part of every architecture decision and implementation task.
+Documentation is mandatory for every architecture decision and implementation task.
 
 Before implementing an approved change:
 
 1. Evaluate the proposed change.
-2. Obtain explicit project owner approval.
+2. Obtain explicit Project Owner approval.
 3. Identify affected documentation.
-4. Update relevant architecture diagrams, ADRs, decision logs, project context, progress tracking and task documentation.
-5. Review consistency across affected documents.
-6. Present a summary of documentation changes.
+4. Update relevant diagrams, ADRs, decision log, project context, progress tracker and task documentation.
+5. Review consistency.
+6. Present the documentation change summary.
 7. Obtain any additional required approval before implementation.
 
-**Rationale:**
-
-Prevent architecture drift, undocumented decisions, inconsistent diagrams and specifications, and loss of project knowledge.
-
-**Consequences:**
-
-- Documentation updates are included in task scope and acceptance criteria.
-- Approved decisions must be recorded in the repository.
-- ChatGPT conversation history is not the authoritative project record.
-- Repository modifications require explicit project owner authorization.
-
-**Related documents:**
-
-- `docs/project/PROJECT-CONTEXT.md`
-- `docs/tasks/README.md`
-- `docs/architecture/README.md`
-- `docs/architecture/adr/README.md`
+Repository modifications require explicit Project Owner authorization.
 
 ### DEC-005 – Asynchronous Investigation Execution Model
 
-**Status:** Proposed
+**Status:** Approved
 
-**Decision under evaluation:**
+**Related ADR:** ADR-002
 
-Execute telecom investigations asynchronously.
+Execute investigations asynchronously.
 
-The proposed API behavior is:
+The API accepts an investigation request and returns HTTP 202 Accepted with an investigation identifier. Clients retrieve status and results through a separate API operation.
 
-- Accept an investigation request.
-- Return HTTP 202 Accepted with an investigation identifier.
-- Execute the investigation independently of the original HTTP request.
-- Allow clients to retrieve investigation status and results.
+Local execution uses SQLite-backed durable dispatch. GCP execution uses Cloud Tasks with authenticated HTTP delivery to the Worker.
 
-**Still to be evaluated:**
+Reliability requirements include:
 
-- Background worker implementation.
-- Persistence technology.
-- Queue infrastructure.
-- API-Agent contract.
-- Deployment topology.
-- Retry, timeout and recovery behavior.
+- Transactional outbox.
+- Idempotent execution.
+- Bounded retries.
+- Recovery of stuck investigations.
+- Structured observability.
+- Separation of execution status from business outcome.
 
-**Rationale:**
+Cloud Tasks is the initial GCP dispatch mechanism. Pub/Sub and Cloud Run Jobs remain deferred until justified by future requirements.
 
-AI-assisted investigations may involve multiple Gemini and MCP interactions with variable execution times.
+## 5. Architecture Decision Record Register
 
-**Approval:** Pending project owner approval.
+| ADR | Subject | Status |
+|---|---|---|
+| ADR-001 | Service boundaries and deployment topology | Accepted |
+| ADR-002 | Asynchronous investigation execution | Accepted |
+| ADR-003 | Persistence strategy | Accepted |
+| ADR-004 | User authentication and identity provider | Accepted |
+| ADR-005 | Service-to-service authentication and workload identity | Accepted |
+| ADR-006 | Customer-level authorization and context propagation | Accepted |
+| ADR-007 | MCP and BigQuery data-access security | Accepted |
 
----
+See `docs/architecture/adr/README.md` for the ADR index.
 
-## 5. Decision Governance
+## 6. Architecture Baseline Summary
 
-- Decisions must be evaluated before approval.
-- The project owner is the final decision-maker.
+The approved architecture has three independently deployable services:
+
+1. API Service — FastAPI.
+2. Investigation Worker — ADK, Gemini and deterministic domain logic.
+3. MCP Data Access Service — approved business tools and BigQuery access.
+
+The approved platform decisions include:
+
+- Asynchronous execution using local SQLite-backed dispatch and Cloud Tasks on GCP.
+- SQLite locally and Firestore on GCP for application persistence.
+- Firebase Authentication for end-user identity.
+- Dedicated service identities and OIDC for private service-to-service calls.
+- Hybrid RBAC and customer-level entitlements.
+- Independent authorization enforcement at API, Worker and MCP.
+- Approved parameterized BigQuery query templates.
+- Customer-scoped service accounts and BigQuery RLS for initial customer isolation.
+- Deterministic query budgets, data minimization, audit logging and security testing.
+
+The detailed requirements are defined in ADR-001 through ADR-007.
+
+## 7. Decision Governance
+
+- The Project Owner is the final decision-maker.
 - Proposed decisions must not be treated as approved architecture.
-- Significant architectural decisions should have corresponding ADRs.
-- Superseded decisions must remain traceable.
-- Changes to approved decisions must be documented.
-- The project context and progress tracker must reflect relevant approved decisions.
+- Significant architectural decisions require ADRs.
+- Superseded decisions remain traceable.
+- Approved decisions must be reflected in project context and progress documentation.
+- Changes to approved decisions require review and documentation.
 
-## 6. Review
+## 8. Review
 
-Review this decision log whenever:
-
-- A new architecture decision is approved.
-- An existing decision is superseded.
-- Project scope or constraints change.
-- A significant implementation decision affects the architecture.
+Review this log whenever a project decision is approved, superseded or rejected, or when project scope and constraints change.

@@ -1,30 +1,26 @@
 # Enterprise AI Insights Platform – Project Context
 
-**Document:** Project Context and Handover  
 **Project:** Enterprise AI Insights Platform – Telecom Service Assurance  
-**Status:** Architecture baseline approved; detailed reference architecture awaiting final approval  
-**Last Updated:** YYYY-MM-DD  
+**Document:** Project Context and Handover  
+**Status:** Architecture decision baseline approved; documentation synchronization in progress  
+**Last Updated:** 2026-12-07  
 **Document Owner:** Project Owner
 
----
+## 1. Project Overview
 
-# 1. Project Overview
-
-## 1.1 Business Objective
+### 1.1 Business Objective
 
 Build an enterprise-grade AI-powered Telecom Service Assurance Insights Platform using Python, FastAPI, Google ADK, Gemini, MCP, BigQuery and Google Cloud Platform.
 
-The platform will investigate telecom service issues by combining authoritative enterprise data, deterministic business rules and AI-powered reasoning.
+The platform investigates telecom service issues by combining authoritative telecom data, deterministic business rules and AI-powered reasoning.
 
-The platform should provide explainable investigation results supported by traceable evidence.
+Investigation results must be structured, explainable and supported by traceable evidence.
 
-## 1.2 Target Outcome
+### 1.2 Target Outcome
 
-Deliver a secure, observable, scalable and cost-conscious cloud-native application that demonstrates the capabilities required for a Backend and GCP AI Platform Developer role.
+Deliver a secure, observable, reliable and cost-conscious cloud-native application demonstrating the capabilities required for a Backend and GCP AI Platform Developer role.
 
-## 1.3 Business Scenarios
-
-Initial scenarios include:
+### 1.3 Initial Business Scenarios
 
 - Customer service investigation.
 - Subscription and service health analysis.
@@ -32,95 +28,80 @@ Initial scenarios include:
 - Incident and outage correlation.
 - Evidence collection and correlation.
 - Investigation findings and recommendations.
-- Authorization and access restriction handling.
+- Customer authorization and access restrictions.
 
----
+## 2. Project Owner Background and Teaching Approach
 
-# 2. Project Owner Background and Learning Preferences
+The Project Owner has extensive enterprise software engineering and architecture experience, strong Java/Spring Boot and distributed systems knowledge, AWS Solutions Architect Associate certification, Google Cloud Professional Machine Learning Engineer certification, and hands-on GCP experience.
 
-## 2.1 Technical Background
+Python is a development area. Teach Python and FastAPI progressively using Java/Spring Boot comparisons.
 
-- 20+ years of enterprise software engineering and solution architecture experience.
-- Strong Java, Spring Boot, REST APIs and microservices background.
-- AWS Solutions Architect Associate.
-- Google Cloud Professional Machine Learning Engineer.
-- Hands-on GCP experience with Cloud Run and BigQuery.
-- Completed a Python-based Telecom Service Assurance AI capstone.
-- Python is not the strongest programming language.
-- Wants to develop practical production-level AI agent engineering skills.
-
-## 2.2 Teaching Approach
-
-Use Java and Spring Boot comparisons when explaining Python and FastAPI concepts.
-
-For every lesson:
+For each learning task:
 
 1. Explain the business requirement.
 2. Explain the architecture.
-3. Compare it with Java/Spring Boot equivalents.
-4. Explain the required Python concepts.
+3. Compare with Java/Spring Boot equivalents.
+4. Explain relevant Python concepts.
 5. Provide an exercise before the solution.
 6. Implement in small increments.
 7. Explain code line by line.
 8. Review and verify the implementation.
 9. Discuss security, reliability and cost.
-10. Explain how to defend the design in technical interviews.
+10. Prepare the Project Owner to defend the design in interviews.
 
-Teach one topic at a time. Do not assume framework internals are already understood.
+Teach one topic at a time. Challenge design decisions constructively.
 
----
-
-# 3. Technology Stack
+## 3. Technology Stack
 
 | Area | Technology |
 |---|---|
 | Programming language | Python |
 | API framework | FastAPI |
-| AI agent framework | Google ADK |
-| LLM | Gemini |
-| AI platform | Vertex AI / Gemini integration (final integration path pending) |
+| Agent framework | Google ADK |
+| Model family | Gemini |
+| Model integration | Vertex AI / Gemini integration path to be validated |
 | Agent-to-tool protocol | MCP |
-| Data warehouse | BigQuery |
-| Application hosting | Cloud Run |
-| Identity and access | Google Cloud IAM |
-| Secrets | Secret Manager |
-| Persistence | To be evaluated |
-| Monitoring | Cloud Logging and Cloud Monitoring |
+| Telecom data | BigQuery |
+| Application runtime | Cloud Run |
+| User authentication | Firebase Authentication |
+| Workload identity | Google Cloud IAM and dedicated service accounts |
+| Authorization data | Firestore |
+| Application persistence | SQLite locally; Firestore on GCP |
+| Asynchronous dispatch | SQLite-backed durable dispatch locally; Cloud Tasks on GCP |
+| Secrets | Secret Manager where required |
+| Observability | Cloud Logging and Cloud Monitoring |
+| Infrastructure as code | Terraform |
 | Containerization | Docker |
 | CI/CD | GitHub Actions / GCP integration |
 | Architecture diagrams | Mermaid |
 | Development environment | IntelliJ IDEA and local development |
 
----
+## 4. Approved Project Constraints
 
-# 4. Approved Project Constraints and Decisions
-
-## 4.1 Cost and Development Strategy
-
-The approved working baseline is:
+### 4.1 Cost and Environment
 
 - Target monthly budget: €0–€20.
-- Local-first development.
-- Synthetic telecom data.
-- Gemini as the selected model family.
-- Persistence strategy to be evaluated.
-- Production-oriented design without unnecessary early infrastructure costs.
+- The budget is a target, not a guaranteed spending ceiling.
+- Avoid fixed running costs.
+- Do not introduce continuously provisioned database or cache infrastructure.
+- Use one GCP environment initially.
+- Develop locally first; deploy to GCP later.
+- Use synthetic telecom data.
+- Prefer serverless and usage-based services.
+- Apply quotas, bounded workloads, billing alerts and cost monitoring.
 
-The budget is a target, not a guaranteed spending ceiling.
+Cloud usage can still incur charges, including usage beyond free quotas.
 
-## 4.2 Development Principles
+### 4.2 Development Governance
 
-- Build locally before deploying to GCP.
-- Use synthetic data during development.
-- Minimize unnecessary managed services.
-- Prefer Cloud Run scale-to-zero where appropriate.
-- Apply application-level cost controls.
-- Evaluate Gemini and BigQuery costs before enabling cloud usage.
-- Use quotas and budget alerts, recognizing that budget alerts are not hard spending limits.
+- The Project Owner makes final architecture, security, specification and implementation decisions.
+- No application implementation before the relevant specification, technical plan and tasks are approved.
+- ChatGPT repository access is read-only.
+- The Project Owner reviews and publishes all repository changes.
+- No tests are run unless explicitly requested.
+- No local or repository files are modified by ChatGPT.
 
----
-
-# 5. Architecture Principles
+## 5. Architecture Principles
 
 1. Use domain-oriented service boundaries where justified.
 2. Avoid unnecessary microservice proliferation.
@@ -128,126 +109,160 @@ The budget is a target, not a guaranteed spending ceiling.
 4. Separate deterministic business logic from LLM reasoning.
 5. Use explicit API and service contracts.
 6. Apply least privilege and zero-trust security.
-7. Prevent direct unrestricted BigQuery access from the LLM.
+7. Prevent unrestricted LLM access to BigQuery.
 8. Use approved MCP tools for controlled data access.
 9. Design for reliability, observability and cost control.
 10. Preserve investigation evidence and traceability.
+11. Treat retrieved telecom data as untrusted evidence.
+12. Enforce authorization deterministically outside the LLM.
 
----
+## 6. Approved Architecture Baseline
 
-# 6. Working Architecture Baseline
+### 6.1 Deployment Boundaries
 
-The logical architecture contains the following responsibilities.
+ADR-001 approves three independently deployable services:
 
-## 6.1 API Service
+1. **API Service:** FastAPI REST API, authentication, request validation, initial authorization and investigation lifecycle APIs.
+2. **Investigation Worker:** Google ADK, Gemini, orchestration, deterministic domain logic, evidence correlation and MCP client.
+3. **MCP Data Access Service:** Approved business tools, independent authorization enforcement and controlled BigQuery access.
 
-Responsibilities:
+### 6.2 Investigation Execution
 
-- REST API using FastAPI.
-- Request validation.
-- Authentication and authorization.
-- Caller identity and context management.
-- Agent invocation.
-- Response contract and error handling.
+ADR-002 approves asynchronous investigation execution.
 
-## 6.2 Agent Service
+- API accepts an investigation request and returns HTTP 202 with an investigation identifier.
+- Client retrieves status and results through the API.
+- Local development uses SQLite-backed durable dispatch.
+- GCP uses Cloud Tasks with authenticated HTTP delivery to the Worker.
+- Use transactional outbox, idempotency, bounded retries, recovery and structured observability.
+- Cloud Tasks delivery and execution must tolerate duplicate attempts.
+- The Cloud Tasks HTTP task deadline is an initial 30-minute constraint.
 
-Responsibilities:
+Execution status is distinct from business outcome.
 
-- Google ADK agent orchestration.
-- Gemini integration.
-- Investigation workflow coordination.
-- Controlled tool invocation.
-- Session management.
-- Structured findings and explanation generation.
+Execution statuses:
 
-## 6.3 Data Access / MCP Service
+- ACCEPTED
+- QUEUED
+- RUNNING
+- COMPLETED
+- FAILED
+- CANCELLED
 
-Responsibilities:
-
-- Expose approved business tools through MCP.
-- Validate tool inputs.
-- Enforce appropriate access controls.
-- Retrieve approved telecom data.
-- Execute approved and parameterized BigQuery queries.
-- Return structured results.
-
-Arbitrary LLM-generated SQL is not permitted.
-
-## 6.4 Deterministic Domain Logic
-
-Responsibilities:
-
-- Apply authoritative telecom business rules.
-- Correlate retrieved evidence.
-- Validate business conditions.
-- Determine investigation completeness.
-- Produce deterministic outcomes.
-
-The LLM must not override authorization decisions or authoritative business rules.
-
-## 6.5 Data Layer
-
-BigQuery will initially contain synthetic telecom data.
-
-Potential entities:
-
-- Customers.
-- Subscriptions.
-- Network elements.
-- Network health.
-- Incidents.
-- Service relationships.
-
----
-
-# 7. Investigation Outcome Contract
-
-The investigation result must distinguish:
+Business outcomes:
 
 - SUCCESS
 - PARTIAL
 - FAILED
 - ACCESS_DENIED
 
-These outcomes must be based on explicit application and domain rules.
+### 6.3 Persistence
 
-The LLM must not independently determine whether a caller is authorized.
+ADR-003 approves:
 
----
+- SQLite for local application persistence and durable dispatch.
+- Firestore for GCP application persistence.
+- Firestore for investigation lifecycle, evidence metadata/references, transactional outbox and authorization data.
+- Firestore ADK session persistence using the supported ADK Firestore session implementation, subject to version compatibility validation.
+- Supported SQLite ADK session persistence locally, subject to compatibility validation.
+- In-process TTL cache initially.
+- No Cloud SQL or Redis initially.
 
-# 8. Architecture Decisions Still Pending
+### 6.4 User Authentication
 
-The following decisions must be reviewed and approved through GitHub Spec Kit and/or Architecture Decision Records.
+ADR-004 approves Firebase Authentication as the initial user identity provider.
 
-| Decision | Status |
-|---|---|
-| Detailed reference architecture | Awaiting approval |
-| Number of independent deployments | Pending |
-| Synchronous vs asynchronous investigation | Pending |
-| API-Agent contract | Pending |
-| Gemini integration path and model | Pending |
-| ADK session persistence | Pending |
-| Investigation persistence technology | Pending |
-| MCP authentication and authorization | Pending |
-| User-level data authorization model | Pending |
-| Cache requirements | Pending |
-| Cross-project BigQuery integration | Future evaluation |
-| Production deployment topology | Pending |
+- FastAPI verifies Firebase ID tokens using the Firebase Admin SDK.
+- Firebase UID is the initial external user identifier.
+- Authentication is distinct from customer-level authorization.
+- A valid token does not automatically grant access to a customer.
 
-Do not treat proposals as approved decisions.
+### 6.5 Service-to-Service Authentication
 
----
+ADR-005 approves:
 
-# 9. Architecture Documentation Standards
+- Dedicated user-managed service accounts per Cloud Run service.
+- Google-signed OIDC ID tokens for private service-to-service HTTP calls.
+- Cloud Run Invoker permissions restricted to appropriate caller identities.
+- Application-level customer authorization independent of workload authentication.
+- No service-account JSON keys in deployed workloads.
+- Application Default Credentials and attached service identity on GCP.
 
-Mermaid is the agreed architecture diagram standard.
+### 6.6 Customer-Level Authorization
 
-Architecture diagrams will be maintained as source files inside the repository.
+ADR-006 approves:
 
-Proposed location:
+- Firestore as the platform authorization data store.
+- Hybrid RBAC and customer-level entitlements.
+- Snapshot authorization context at investigation acceptance.
+- Revalidate current user status and entitlements before sensitive execution.
+- Enforce authorization independently at API, Worker and MCP boundaries.
+- Persist trusted authorization context in Firestore.
+- Cloud Tasks payload contains the investigation identifier, not user-supplied authorization claims.
+- LLM/ADK cannot grant, revoke or expand permissions.
 
-`docs/architecture/`
+### 6.7 MCP and BigQuery Security
+
+ADR-007 approves:
+
+- Dedicated MCP workload identity.
+- Approved parameterized SQL templates only.
+- No arbitrary LLM-generated SQL.
+- Customer-scoped service accounts for the initial synthetic dataset.
+- MCP authorization plus BigQuery Row-Level Security.
+- Narrow service-account impersonation permissions.
+- Protected Firestore customer-to-execution-identity mapping.
+- Terraform-managed IAM and infrastructure provisioning.
+- Short-lived impersonated credentials with in-memory credential-object caching.
+- Deterministic query budgets and safeguards.
+- Explicit field allowlists and PII minimization.
+- Structured security audit records and operational logs.
+- Defense-in-depth MCP tool gateway and prompt-injection protections.
+- Automated layered security verification using synthetic data.
+
+The one-service-account-per-customer approach is an initial learning-project design and must be reassessed for large enterprise customer populations.
+
+## 7. Investigation Outcome Contract
+
+Business outcomes:
+
+- SUCCESS
+- PARTIAL
+- FAILED
+- ACCESS_DENIED
+
+The application and deterministic domain rules determine these outcomes. The LLM cannot override authorization or authoritative business rules.
+
+## 8. Outstanding Technical Validation
+
+Approved architecture does not mean every implementation detail has already been validated.
+
+The following must be resolved during technical planning:
+
+- Exact ADK version and session-service compatibility.
+- Gemini integration path and model selection.
+- API/Worker/MCP service contracts.
+- Firestore document and collection schemas.
+- Transactional outbox and dispatcher implementation details.
+- Cloud Tasks identity and retry configuration.
+- Firebase revocation-check policy.
+- Custom IAM role support and impersonated credential behavior.
+- BigQuery table-level permissions and RLS policy implementation.
+- Terraform resource and module design.
+- Query budget thresholds.
+- PII classification and redaction rules.
+- Audit retention and deletion policies.
+- Detailed API error and response schemas.
+- Cache TTL and invalidation behavior.
+- Backup and recovery strategy.
+
+These are technical planning and verification items, not unapproved changes to the architectural baseline.
+
+## 9. Architecture Documentation Standards
+
+Mermaid source files are authoritative architecture diagrams.
+
+Location: `docs/architecture/`
 
 Expected diagrams:
 
@@ -260,45 +275,24 @@ Expected diagrams:
 - Deployment architecture.
 - Observability architecture.
 
-Architecture Decision Records will be maintained under:
+ADRs are maintained in `docs/architecture/adr/`.
 
-`docs/architecture/adr/`
+Rendered diagrams are not separately maintained sources of truth.
 
-The Mermaid source is authoritative. Rendered diagrams should not become separately maintained sources of truth.
+## 10. Repository Documentation Standards
 
----
+The repository is the single source of truth.
 
-# 10. Repository Documentation Standards
+- `docs/project/` — project context, scope, roadmap and progress.
+- `docs/architecture/` — diagrams and architecture documentation.
+- `docs/architecture/adr/` — approved and proposed ADRs.
+- `docs/decisions/` — central project decision log.
+- `docs/spec-kit/` — formal specifications, plans and tasks, following adopted Spec Kit conventions.
+- `docs/tasks/` — detailed execution and learning tasks.
 
-The repository is the single source of truth for project documentation and implementation progress.
+Every implementation task must include business context, architecture impact, relevant diagrams, Java comparison, Python concepts, implementation steps, security, reliability, cost, acceptance criteria, verification and interview preparation.
 
-Key locations:
-
-- `docs/project/` – project context, scope, roadmap and progress.
-- `docs/architecture/` – architecture diagrams and ADRs.
-- `docs/spec-kit/` – formal project specifications, plans and tasks, subject to the adopted Spec Kit conventions.
-- `docs/tasks/` – detailed execution and learning tasks.
-- `docs/decisions/` – project decision log.
-
-Every task must document:
-
-- Business objective.
-- Architecture impact.
-- Technical design.
-- Relevant Mermaid diagrams.
-- Java/Spring Boot comparison.
-- Python concepts.
-- Implementation steps.
-- Security considerations.
-- Reliability considerations.
-- Cost considerations.
-- Acceptance criteria.
-- Verification instructions.
-- Interview preparation.
-
----
-
-# 11. Engineering Workflow and Approval Rules
+## 11. Engineering Workflow
 
 Use GitHub Spec Kit:
 
@@ -310,113 +304,77 @@ Use GitHub Spec Kit:
 6. Implementation.
 7. Analysis and verification.
 
-The project owner must approve:
+Require Project Owner approval for architecture, security, specifications, technical plans and implementation.
 
-- Architecture decisions.
-- Security decisions.
-- Specifications.
-- Technical plans.
-- Implementation changes.
+Repository collaboration:
 
-Before repository work:
+1. Inspect before proposing changes.
+2. Preserve existing work.
+3. Treat designated reference material as read-only.
+4. Never expose credentials, tokens or secrets.
+5. ChatGPT provides proposed changes and complete content.
+6. Project Owner reviews and publishes.
+7. ChatGPT verifies published content read-only.
+8. Do not run tests without explicit authorization.
 
-1. Inspect project structure.
-2. Inspect Git status.
-3. Preserve existing work.
-4. Identify reference material and treat designated references as read-only.
-5. Never expose credentials, tokens or secrets.
-6. Do not modify local files without explicit authorization.
-7. Do not run tests unless explicitly requested.
+## 12. Current Project Progress
 
-
-
-## Documentation Synchronization Rule
-
-Documentation is part of every project deliverable, not an optional follow-up activity.
-
-For every architecture decision or implementation task:
-
-1. Discuss and evaluate the proposed change.
-2. Obtain explicit project owner approval.
-3. Identify all affected documentation.
-4. Update the relevant architecture diagrams, ADRs, decision log, project context, progress tracker and task documentation.
-5. Review consistency across all affected documents.
-6. Present a summary of documentation changes.
-7. Obtain any additional required approval before implementation.
-
-The repository is the single source of truth for project decisions, architecture, specifications, tasks and progress.
-
-No approved decision should exist only in ChatGPT conversation history.
-
-Do not modify repository files without explicit project owner authorization.
-
-
----
-
-# 12. Project Progress
-
-**Current stage:** Project foundation and architecture review.
+**Current stage:** Architecture decision baseline approved; documentation synchronization in progress.
 
 | Workstream | Status |
 |---|---|
+| Project foundation documents | Published, previously reported by Project Owner |
 | Working architecture baseline | Approved |
-| Detailed reference architecture | Awaiting approval |
-| Mermaid documentation convention | Approved |
-| Repository documentation approach | Approved |
+| ADR-001 service boundaries | Approved and published |
+| ADR-002 asynchronous execution | Approved and published |
+| ADR-003 persistence | Approved and published |
+| ADR-004 user authentication | Approved |
+| ADR-005 service-to-service authentication | Approved and published |
+| ADR-006 customer authorization | Approved and published |
+| ADR-007 MCP and BigQuery security | Approved and published |
+| Architecture documentation synchronization | In progress |
 | GitHub Spec Kit Constitution | Not started |
-| API Service | Not started |
-| Agent Service | Not started |
-| MCP integration | Not started |
-| BigQuery integration | Not started |
-| Persistence | Not started |
-| Security implementation | Not started |
+| GitHub Spec Kit Specification | Not started |
+| Application implementation | Not started |
 | Testing | Not started |
 | GCP deployment | Not started |
-| CI/CD | Not started |
-| Observability | Not started |
 
----
+## 13. Next Actions
 
-# 13. Current Task and Next Action
-
-**Current task:** Finalize the detailed reference architecture.
-
-**Next action:**
-
-1. Review the proposed end-to-end architecture.
-2. Resolve outstanding architecture questions.
-3. Obtain project owner approval.
-4. Document accepted decisions.
-5. Begin the GitHub Spec Kit Constitution task.
+1. Complete documentation synchronization.
+2. Review and approve the consolidated architecture baseline.
+3. Create and approve the GitHub Spec Kit Constitution.
+4. Create the initial platform specification.
+5. Resolve specification clarifications.
+6. Create the technical plan.
+7. Break the plan into detailed implementation tasks.
+8. Obtain approval for the first implementation task.
 
 No application implementation has started.
 
----
+## 14. Change History
 
-# 14. Change History
+| Date | Change |
+|---|---|
+| 2026-12-07 | Initial project context established |
+| 2026-12-07 | Working architecture baseline approved |
+| 2026-12-07 | Mermaid documentation convention approved |
+| 2026-12-07 | Repository documentation governance approved |
+| 2026-12-07 | ADR-001 through ADR-007 architecture decisions reviewed and approved |
 
-| Date | Change | Approved By |
-|---|---|---|
-| YYYY-MM-DD | Initial project context established | Project Owner |
-| YYYY-MM-DD | Cost-first architecture baseline approved | Project Owner |
-| YYYY-MM-DD | Mermaid documentation convention approved | Project Owner |
-| YYYY-MM-DD | Repository task documentation approach approved | Project Owner |
-
----
-
-# 15. Instructions for Future Project Conversations
+## 15. Instructions for Future Project Conversations
 
 Before continuing work:
 
 1. Read this document.
 2. Read the progress tracker.
-3. Read the current task specification.
-4. Review relevant architecture diagrams and ADRs.
+3. Read the current specification or task.
+4. Review relevant diagrams and ADRs.
 5. Check repository state if repository access is available.
 6. Identify the last completed task.
-7. Identify outstanding decisions and blockers.
+7. Identify outstanding technical validations and blockers.
 8. Propose the next action without bypassing required approvals.
 
-Treat this document and the current repository as the project source of truth.
+Treat the repository as the authoritative source of published project decisions and progress.
 
-Never assume an unapproved proposal is an accepted architectural decision.
+Never treat an unapproved proposal as an accepted architectural decision.
