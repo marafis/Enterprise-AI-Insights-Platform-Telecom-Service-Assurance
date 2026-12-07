@@ -328,6 +328,29 @@ Before repository work:
 6. Do not modify local files without explicit authorization.
 7. Do not run tests unless explicitly requested.
 
+
+
+## Documentation Synchronization Rule
+
+Documentation is part of every project deliverable, not an optional follow-up activity.
+
+For every architecture decision or implementation task:
+
+1. Discuss and evaluate the proposed change.
+2. Obtain explicit project owner approval.
+3. Identify all affected documentation.
+4. Update the relevant architecture diagrams, ADRs, decision log, project context, progress tracker and task documentation.
+5. Review consistency across all affected documents.
+6. Present a summary of documentation changes.
+7. Obtain any additional required approval before implementation.
+
+The repository is the single source of truth for project decisions, architecture, specifications, tasks and progress.
+
+No approved decision should exist only in ChatGPT conversation history.
+
+Do not modify repository files without explicit project owner authorization.
+
+
 ---
 
 # 12. Project Progress
